@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арго Находка — главная — Арго Находка (демо)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-argo-clean.png">
+<style>
+html{-webkit-text-size-adjust:100%}
+
+body{margin:0;background:#fff}
+a{color:#008982;text-decoration:none}a:hover{color:#00645E}
+.tile:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(0,80,75,.5)}
+.card:hover h3{color:#008982}.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(0,80,75,.5);border-color:#bcd9d6!important}
+.nav a{color:#1d2b2b}.nav a:hover{color:#008982;background:#f1f8f8}
+
+
+body{margin:0}
+
+body{margin:0}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Main">
+
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;background:#fff;min-width:0">
+
+<dc-import name="Header" hint-size="100%,124px"></dc-import>
+
+<!-- баннер + плитки разделов -->
+<section style="max-width:1280px;margin:0 auto;padding:28px 32px 0;display:flex;flex-wrap:wrap;gap:20px">
+
+<div style="flex:999 1 560px;min-width:0;display:flex">
+<div role="region" aria-roledescription="карусель" aria-label="Акции и новинки" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="flex:1;position:relative;border-radius:28px;overflow:hidden;background:#00645E;color:#fff;height:440px">
+<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="5">
+<div aria-hidden="{{ sl.hidden }}" style="{{ sl.wrap }}">
+
+<sc-if value="{{ sl.isScene }}" hint-placeholder-val="{{ true }}">
+<img src="img/hero-scene.jpg" alt="Продукция Арго: Брейн Бустер, Био-Клинзинг, Холепаль, Васна и другие" style="{{ sl.photo }}">
+<div style="{{ sl.curve }}" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block"><path d="M0 0H64C56 34 52 66 60 100H0Z" fill="#00645E" fill-opacity=".22"/><path d="M0 0H58C50 34 46 66 54 100H0Z" fill="#00645E" fill-opacity=".45"/><path d="M0 0H53C45 34 41 66 49 100H0Z" fill="#00645E"/></svg></div>
+<div style="{{ sl.textBox }}">
+<span style="font-size:12px;font-weight:700;letter-spacing:.22em;color:#bfe6e2">ЗДОРОВЬЕ И УСПЕХ · НАХОДКА</span>
+<h1 style="margin:0;font-size:34px;line-height:1.08;letter-spacing:-.01em">Продукция Арго — самый полный каталог</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#dff1ef">БАДы, фитопрепараты и аппликаторы Ляпко — подберём и проконсультируем.</p>
+<a href="catalog.html" style="align-self:flex-start;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:#F9AE00;color:#1d2b2b;font-weight:700;font-size:16px;white-space:nowrap">Перейти к покупкам →</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ sl.isProduct }}" hint-placeholder-val="{{ false }}">
+<div style="{{ sl.bgStyle }}" aria-hidden="true"></div>
+<div style="position:absolute;right:-60px;top:50%;width:520px;height:520px;margin-top:-260px;border-radius:50%;background:rgba(255,255,255,.08)" aria-hidden="true"></div>
+<div style="position:relative;height:100%;display:flex;align-items:center;gap:12px;padding:0 28px 0 40px;box-sizing:border-box">
+<div style="flex:1 1 0;min-width:0;padding-bottom:30px;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;letter-spacing:.12em">{{ sl.tag }}</span>
+<h2 style="margin:0;font-size:36px;line-height:1.06;letter-spacing:-.01em">{{ sl.title }}</h2>
+<p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.85)">{{ sl.text }}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px">
+<a href="product.html" style="display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:#F9AE00;color:#1d2b2b;font-weight:700;font-size:16px;white-space:nowrap">{{ sl.cta }}</a>
+<sc-if value="{{ sl.hasPrice }}" hint-placeholder-val="{{ false }}"><b style="font-size:26px;white-space:nowrap">{{ sl.price }}</b></sc-if>
+</div>
+</div>
+<a href="product.html" aria-label="{{ sl.title }}" style="flex:none;width:340px;height:340px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)">
+<img src="{{ sl.img }}" alt="{{ sl.title }}" style="{{ sl.prodImg }}">
+</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ sl.isBonus }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:linear-gradient(120deg,#00645E,#008982)" aria-hidden="true"></div>
+<div style="position:relative;height:100%;display:flex;align-items:center;gap:20px;padding:0 40px;box-sizing:border-box">
+<div style="flex:1 1 0;min-width:0;padding-bottom:30px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.22em;color:#bfe6e2">БОНУСНАЯ ПРОГРАММА</span>
+<h2 style="margin:0;font-size:36px;line-height:1.08">Бонусная карта Арго</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#dff1ef">Оформите карту и копите бонусы. Номер наставника — 120536.</p>
+<a href="bonus.html" style="align-self:flex-start;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:#F9AE00;color:#1d2b2b;font-weight:700;font-size:16px">Получить карту</a>
+</div>
+<div style="flex:none;width:300px;aspect-ratio:1.6;border-radius:20px;background:#fff;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-6deg);box-shadow:0 30px 50px -24px rgba(0,0,0,.6);color:#1d2b2b">
+<div style="display:flex;justify-content:space-between;align-items:center"><img src="img/logo-argo-clean.png" alt="Арго" style="width:110px;height:auto"><span style="font-size:11px;font-weight:700;color:#5f6f6e">БОНУСНАЯ КАРТА</span></div>
+<div><div style="font-size:12px;color:#5f6f6e">Находка</div><b style="letter-spacing:3px">•••• 120536</b></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</sc-for>
+
+<div style="position:absolute;left:40px;bottom:24px;display:flex;align-items:center;gap:8px;z-index:3">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+<button aria-label="{{ d.label }}" onClick="{{ d.go }}" style="{{ d.style }}"></button>
+</sc-for>
+</div>
+<div style="position:absolute;right:22px;bottom:20px;display:flex;gap:8px;z-index:3">
+<button aria-label="Предыдущий слайд" onClick="{{ prev }}" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#00645E;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button aria-label="Следующий слайд" onClick="{{ next }}" style="width:46px;height:46px;border-radius:50%;border:0;background:#F9AE00;color:#1d2b2b;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</div>
+</div>
+
+<div style="flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1.25fr 1fr 1fr;gap:12px">
+<a href="catalog-litovity.html" class="tile" style="grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:20px;border-radius:22px;background:#00645E;color:#fff;transition:.2s;overflow:hidden;box-sizing:border-box;min-height:0">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F9AE00" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>
+<span><b style="display:block;font-size:22px">Женщинам</b><span style="font-size:13.5px;color:#cfe9e6">Красота, гормоны, уход</span></span></a>
+<a href="catalog-litovity.html" class="tile" style="grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:20px;border-radius:22px;background:#008982;color:#fff;transition:.2s;overflow:hidden;box-sizing:border-box;min-height:0">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F9AE00" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg>
+<span><b style="display:block;font-size:22px">Мужчинам</b><span style="font-size:13.5px;color:#d6efec">Сила, энергия, здоровье</span></span></a>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<a href="catalog-litovity.html" class="tile" style="grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;border-radius:20px;background:#f1f8f8;color:#1d2b2b;transition:.2s;box-sizing:border-box;min-height:0">
+<span style="width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -10px rgba(0,80,75,.5)">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008982" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"/></svg></span>
+<b style="font-size:14.5px;line-height:1.2">{{ c.name }}</b>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- хиты продаж -->
+<section style="max-width:1280px;margin:0 auto;padding:52px 32px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px">
+<div><div style="width:44px;height:4px;border-radius:2px;background:#F9AE00;margin-bottom:12px"></div>
+<h2 style="margin:0;font-size:34px;letter-spacing:-.01em">Хиты продаж</h2>
+<p style="margin:6px 0 0;color:#5f6f6e;font-size:16px">То, что чаще всего заказывают в Находке</p></div>
+<a href="catalog-litovity.html" style="font-weight:700;font-size:15px">Все хиты →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px">
+<sc-for list="{{ hits }}" as="p" hint-placeholder-count="4">
+<article class="card" style="position:relative;cursor:pointer;display:flex;flex-direction:column;border:1px solid #dde9e8;border-radius:22px;overflow:hidden;background:#fff;transition:.2s">
+<a href="product.html" aria-label="Открыть товар" style="position:absolute;inset:0;z-index:1;border-radius:22px"></a>
+<div style="position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;padding:18px;box-sizing:border-box">
+<img src="{{ p.img }}" alt="{{ p.name }}" style="max-width:100%;max-height:100%;object-fit:contain">
+<span style="position:absolute;top:14px;left:14px;background:#E30613;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:14px">ХИТ</span>
+<button aria-label="В избранное" style="z-index:2;position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #dde9e8;background:#fff;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d2b2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+</div>
+<div style="padding:4px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1">
+<span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#5f6f6e">{{ p.brand }}</span>
+<h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">{{ p.name }}</h3>
+<span style="font-size:13.5px;color:#5f6f6e">{{ p.pack }}</span>
+<div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+<b style="font-size:22px">{{ p.price }}</b>
+<button style="position:relative;z-index:2;height:44px;padding:0 18px;border:0;border-radius:22px;background:#008982;color:#fff;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer">+ В корзину</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- новинки -->
+<section style="max-width:1280px;margin:0 auto;padding:52px 32px 0">
+<div style="background:#f1f8f8;border-radius:32px;padding:36px 32px 32px">
+<div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px">
+<div><div style="width:44px;height:4px;border-radius:2px;background:#F9AE00;margin-bottom:12px"></div>
+<h2 style="margin:0;font-size:34px;letter-spacing:-.01em">Новинки</h2>
+<p style="margin:6px 0 0;color:#5f6f6e;font-size:16px">Свежие поступления в каталог</p></div>
+<a href="catalog-litovity.html" style="font-weight:700;font-size:15px">Все новинки →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px">
+<article class="card" style="position:relative;cursor:pointer;display:flex;flex-direction:column;border:1px solid #dde9e8;border-radius:22px;overflow:hidden;background:#fff;transition:.2s">
+<a href="product.html" aria-label="Открыть товар" style="position:absolute;inset:0;z-index:1;border-radius:22px"></a>
+<div style="position:relative;z-index:2"><div data-picture-slot style="width:100%;aspect-ratio:1/1;background:#e3f2f1;display:grid;place-items:center;color:#5f6f6e;font-size:13px">Фото товара</div>
+<span style="position:absolute;top:14px;left:14px;background:#F9AE00;color:#1d2b2b;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:14px">НОВИНКА</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#5f6f6e">АПИФАРМ</span>
+<h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">Концентрат пищевой «Липорелиз»</h3><span style="font-size:13.5px;color:#5f6f6e">60 таблеток</span>
+<div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between"><b style="font-size:22px">1 224 ₽</b><button style="position:relative;z-index:2;height:44px;padding:0 18px;border:0;border-radius:22px;background:#008982;color:#fff;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif">+ В корзину</button></div></div>
+</article>
+<article class="card" style="position:relative;cursor:pointer;display:flex;flex-direction:column;border:1px solid #dde9e8;border-radius:22px;overflow:hidden;background:#fff;transition:.2s">
+<a href="product.html" aria-label="Открыть товар" style="position:absolute;inset:0;z-index:1;border-radius:22px"></a>
+<div style="position:relative;z-index:2"><div data-picture-slot style="width:100%;aspect-ratio:1/1;background:#e3f2f1;display:grid;place-items:center;color:#5f6f6e;font-size:13px">Фото товара</div>
+<span style="position:absolute;top:14px;left:14px;background:#F9AE00;color:#1d2b2b;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:14px">НОВИНКА</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#5f6f6e">АПИФАРМ</span>
+<h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">Концентрат пищевой «Кардиомагний»</h3><span style="font-size:13.5px;color:#5f6f6e">30 таблеток</span>
+<div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between"><b style="font-size:22px">864 ₽</b><button style="position:relative;z-index:2;height:44px;padding:0 18px;border:0;border-radius:22px;background:#008982;color:#fff;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif">+ В корзину</button></div></div>
+</article>
+<article class="card" style="position:relative;cursor:pointer;display:flex;flex-direction:column;border:1px solid #dde9e8;border-radius:22px;overflow:hidden;background:#fff;transition:.2s">
+<a href="product.html" aria-label="Открыть товар" style="position:absolute;inset:0;z-index:1;border-radius:22px"></a>
+<div style="position:relative;z-index:2"><div data-picture-slot style="width:100%;aspect-ratio:1/1;background:#e3f2f1;display:grid;place-items:center;color:#5f6f6e;font-size:13px">Фото товара</div>
+<span style="position:absolute;top:14px;left:14px;background:#F9AE00;color:#1d2b2b;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:14px">НОВИНКА</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#5f6f6e">АПИФАРМ</span>
+<h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">«Астрагал экстракт» с витамином С</h3><span style="font-size:13.5px;color:#5f6f6e">50 таблеток</span>
+<div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between"><b style="font-size:22px">852 ₽</b><button style="position:relative;z-index:2;height:44px;padding:0 18px;border:0;border-radius:22px;background:#008982;color:#fff;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif">+ В корзину</button></div></div>
+</article>
+<article class="card" style="position:relative;cursor:pointer;display:flex;flex-direction:column;border:1px solid #dde9e8;border-radius:22px;overflow:hidden;background:#fff;transition:.2s">
+<a href="product.html" aria-label="Открыть товар" style="position:absolute;inset:0;z-index:1;border-radius:22px"></a>
+<div style="position:relative;z-index:2"><div data-picture-slot style="width:100%;aspect-ratio:1/1;background:#e3f2f1;display:grid;place-items:center;color:#5f6f6e;font-size:13px">Фото товара</div>
+<span style="position:absolute;top:14px;left:14px;background:#F9AE00;color:#1d2b2b;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:14px">НОВИНКА</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#5f6f6e">АПИФАРМ</span>
+<h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">«Артишок экстракт»</h3><span style="font-size:13.5px;color:#5f6f6e">50 таблеток</span>
+<div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between"><b style="font-size:22px">852 ₽</b><button style="position:relative;z-index:2;height:44px;padding:0 18px;border:0;border-radius:22px;background:#008982;color:#fff;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif">+ В корзину</button></div></div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- как сделать заказ -->
+<section style="max-width:1280px;margin:0 auto;padding:52px 32px 0">
+<div style="width:44px;height:4px;border-radius:2px;background:#F9AE00;margin-bottom:12px"></div>
+<h2 style="margin:0 0 22px;font-size:34px;letter-spacing:-.01em">Как сделать заказ</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:22px;background:#f1f8f8">
+<span style="flex-shrink:0;width:52px;height:52px;border-radius:16px;background:#008982;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700">1</span>
+<div><b style="display:block;font-size:18px;margin-bottom:4px">Оформление</b><span style="color:#5f6f6e;font-size:15px;line-height:1.5">Соберите корзину и оформите заказ на сайте — это займёт до 10 минут</span></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:22px;background:#f1f8f8">
+<span style="flex-shrink:0;width:52px;height:52px;border-radius:16px;background:#008982;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700">2</span>
+<div><b style="display:block;font-size:18px;margin-bottom:4px">Подтверждение</b><span style="color:#5f6f6e;font-size:15px;line-height:1.5">Перезвоним или напишем в WhatsApp и подтвердим заказ в течение 20 минут</span></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:22px;background:#f1f8f8">
+<span style="flex-shrink:0;width:52px;height:52px;border-radius:16px;background:#008982;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700">3</span>
+<div><b style="display:block;font-size:18px;margin-bottom:4px">Доставка</b><span style="color:#5f6f6e;font-size:15px;line-height:1.5">Доставим заказ в течение 24 часов или соберём к самовывозу на Пограничной, 6</span></div></div>
+</div>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;border-radius:22px;background:#00645E;color:#fff">
+<span style="font-size:17px"><b style="color:#F9AE00">Бесплатная доставка</b> при заказе от 8 000 ₽ · оплата наличными или картой</span>
+<a href="https://wa.me/79841476713" style="display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#00645E;font-weight:700;font-size:15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z"/></svg>Задать вопрос в WhatsApp</a>
+</div>
+</section>
+
+<!-- производители -->
+<section style="max-width:1280px;margin:0 auto;padding:52px 32px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px">
+<div><div style="width:44px;height:4px;border-radius:2px;background:#F9AE00;margin-bottom:12px"></div>
+<h2 style="margin:0;font-size:34px;letter-spacing:-.01em">Наши производители</h2>
+<p style="margin:6px 0 0;color:#5f6f6e;font-size:16px">22 проверенных российских производителя</p></div>
+<a href="brands.html" style="font-weight:700;font-size:15px">Все производители →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+<sc-for list="{{ brands }}" as="b" hint-placeholder-count="22">
+<a href="brands.html" class="card" style="height:92px;display:grid;place-items:center;padding:12px 16px;border:1px solid #dde9e8;border-radius:18px;background:#fff;transition:.2s;box-sizing:border-box">
+<img src="{{ b.img }}" alt="{{ b.name }}" style="max-width:100%;max-height:60px;object-fit:contain">
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- где нас найти -->
+<section style="max-width:1280px;margin:0 auto;padding:52px 32px 0">
+<div style="width:44px;height:4px;border-radius:2px;background:#F9AE00;margin-bottom:12px"></div>
+<h2 style="margin:0 0 22px;font-size:34px;letter-spacing:-.01em">Нас легко найти</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div style="flex:1 1 320px;padding:30px;border-radius:28px;background:#00645E;color:#fff;display:flex;flex-direction:column;gap:12px;justify-content:center">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#bfe3e0">МАГАЗИН И ОФИС В НАХОДКЕ</span>
+<b style="font-size:24px;line-height:1.3">ул. Пограничная, 6, офис&nbsp;315</b>
+<span style="color:#cfe9e6;font-size:15px;line-height:1.6">Пн–Пт 10:00–18:00, Сб 10:00–14:00<br>Воскресенье — выходной</span>
+<a href="tel:+74236611444" style="color:#fff;font-weight:700;font-size:19px">+7 (4236) 611-444</a>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+<a href="https://yandex.ru/maps/?text=%D0%9D%D0%B0%D1%85%D0%BE%D0%B4%D0%BA%D0%B0%2C%20%D0%9F%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%206" style="height:46px;padding:0 22px;border-radius:23px;background:#F9AE00;color:#1d2b2b;font-weight:700;display:inline-flex;align-items:center">Построить маршрут</a>
+<a href="contacts.html" style="height:46px;padding:0 20px;border-radius:23px;color:#fff;font-weight:700;display:inline-flex;align-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)">Все контакты</a>
+</div>
+</div>
+<div style="flex:2 1 480px;min-height:380px;border-radius:28px;overflow:hidden;position:relative;background:#e3f2f1;border:1px solid #dde9e8">
+<img src="img/map-contacts.jpg" alt="Карта: Находка, ул. Пограничная, 6" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<iframe src="https://yandex.ru/map-widget/v1/?mode=search&amp;text=%D0%9D%D0%B0%D1%85%D0%BE%D0%B4%D0%BA%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%2C%206&amp;z=16" title="Яндекс Карта: магазин Арго, Находка, Пограничная, 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+</div>
+</div>
+</section>
+
+<div style="height:72px"></div>
+<dc-import name="Footer" hint-size="100%,260px"></dc-import>
+</div>
+</template>
+<template id="tpl-Header">
+
+<header style="border-bottom:1px solid #dde9e8;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;background:#fff">
+<div style="background:#00645E;color:#d6ece9;font-size:13px">
+<div style="max-width:1280px;margin:0 auto;padding:9px 32px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+<span>Сайт участника Арго: <b style="color:#fff">120536</b> · г. Находка, ул. Пограничная, 6, офис 315</span>
+<span>Пн–Пт 10:00–18:00, Сб 10:00–14:00 · <b style="color:#fff">8 (4236) 611-444</b></span>
+</div>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+<a href="index.html" aria-label="Арго — на главную" style="display:block;flex-shrink:0"><img src="img/logo-argo-clean.png" alt="Арго" style="width:132px;height:auto;display:block"></a>
+<a href="catalog.html" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:23px;background:#008982;color:#fff;font-weight:700;font-size:16px;text-decoration:none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</a>
+<nav style="display:flex;flex-wrap:wrap;gap:2px;font-size:15px;font-weight:700">
+<a href="contacts.html" style="{{ s.contacts }}">Контакты</a>
+<a href="delivery.html" style="{{ s.delivery }}">Оплата и доставка</a>
+<a href="brands.html" style="{{ s.brands }}">Производители</a>
+<a href="bonus.html" style="{{ s.bonus }}">★ Бонус Арго</a>
+</nav>
+<div style="flex:1 1 260px;display:flex;align-items:center;gap:12px;min-width:0">
+<label style="flex:1;position:relative;min-width:0">
+<span style="position:absolute;left:-9999px">Поиск по товарам</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6f6e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:16px;top:14px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" placeholder="Литовит, Популин, Ляпко…" style="width:100%;box-sizing:border-box;height:46px;border:0;border-radius:23px;background:#f1f8f8;padding:0 18px 0 44px;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;outline:none">
+</label>
+<a href="cart.html" aria-label="Корзина, 2 товара" style="position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:#fff;border:1.5px solid #dde9e8;color:#1d2b2b;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>5 100 ₽
+<span style="position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#E30613;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">2</span></a>
+</div>
+</div>
+</header>
+</template>
+<template id="tpl-Footer">
+
+<footer style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;margin-top:0;padding-top:18px;background:#fff">
+<div style="background:#00645E;color:#cfe6e3">
+<div style="max-width:1280px;margin:0 auto;padding:40px 32px 22px;display:flex;flex-wrap:wrap;gap:28px 48px;font-size:14.5px;line-height:1.5">
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+<img src="img/logo-argo-clean.png" alt="Арго" style="width:132px;height:auto;display:block;background:#fff;border-radius:12px;padding:10px 14px">
+<span>Сайт участника Арго 120536 · Находка</span>
+<a href="bonus.html" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:#F9AE00;color:#1d2b2b;font-weight:700;text-decoration:none">Получить бонусную карту</a>
+</div>
+<div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Разделы</b>
+<a href="catalog.html" style="color:#cfe6e3;text-decoration:none">Каталог</a>
+<a href="brands.html" style="color:#cfe6e3;text-decoration:none">Производители</a>
+<a href="bonus.html" style="color:#cfe6e3;text-decoration:none">Бонус Арго</a></div>
+<div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Покупателям</b>
+<a href="delivery.html" style="color:#cfe6e3;text-decoration:none">Оплата и доставка</a>
+<a href="contacts.html" style="color:#cfe6e3;text-decoration:none">Контакты</a>
+<span>Политика конфиденциальности</span></div>
+<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Контакты</b>
+<span>ул. Пограничная, 6, офис 315</span><span>8 (984) 147-67-13 · 8 (4236) 611-444</span><span>argo-nakhodkadv@list.ru</span></div>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:16px 32px 24px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#a9d0cb">© 2017–2026 Арго Находка. БАД не являются лекарственными средствами.</div>
+</div>
+</footer>
+</template>
+<script src="runtime.js"></script>
+<script>
+DC.register('Header', (function(){
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'none';
+    const st = (k) => 'padding:10px 12px;border-radius:12px;text-decoration:none;white-space:nowrap;' + (a === k ? 'color:#fff;background:#008982' : (k === 'bonus' ? 'color:#00645E;background:#e3f2f1' : 'color:#1d2b2b'));
+    return { s: { contacts: st('contacts'), delivery: st('delivery'), brands: st('brands'), bonus: st('bonus') } };
+  }
+}
+
+return Component;})());
+DC.register('Footer', (function(){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;})());
+DC.register('Main', (function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { i: 0, paused: false };
+    this.last = Date.now();
+    this.timer = setInterval(() => {
+      if (this.state.paused || Date.now() - this.last < 5000) return;
+      this.last = Date.now();
+      this.setState({ i: (this.state.i + 1) % 5 });
+    }, 500);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const N = 5, cur = this.state.i;
+    const go = (k) => { this.last = Date.now(); this.setState({ i: ((k % N) + N) % N }); };
+    const raw = [
+      { type: 'scene' },
+      { type: 'product', tag: 'ХИТ ПРОДАЖ', title: 'Литовит-М', text: 'Очищение, защита, восстановление. Порошок на основе природного цеолита, 150 г.', cta: 'Купить', price: '1\u00a0584\u00a0₽', img: 'img/litovit2.jpg', bg: 'linear-gradient(120deg,#7a1630,#a8264a)' },
+      { type: 'product', tag: 'AD MEDICINE', title: 'Брейн Бустер', text: 'Коллоидная фитоформула усиленного питания клеток головного мозга.', cta: 'Подробнее', img: 'img/brain2.jpg', bg: 'linear-gradient(120deg,#8a1446,#b52a63)' },
+      { type: 'product', tag: 'С ДИГИДРОКВЕРЦЕТИНОМ', title: 'Популин', text: 'Экстракт в удобном флаконе 200 мл — в наличии в Находке.', cta: 'Подробнее', img: 'img/populin2.jpg', bg: 'linear-gradient(120deg,#4a3f1c,#7a6a33)' },
+      { type: 'bonus' }
+    ];
+    const slides = raw.map((r, k) => {
+      const on = k === cur;
+      return Object.assign({}, r, {
+        isScene: r.type === 'scene', isProduct: r.type === 'product', isBonus: r.type === 'bonus',
+        hasPrice: !!r.price, bgStyle: 'position:absolute;inset:0;background:' + (r.bg || '#008982'), hidden: on ? 'false' : 'true',
+        wrap: 'position:absolute;inset:0;transition:opacity .7s ease,visibility .7s;' + (on ? 'opacity:1;visibility:visible;z-index:2' : 'opacity:0;visibility:hidden;z-index:1'),
+        photo: 'position:absolute;top:0;right:0;left:14%;width:86%;height:100%;object-fit:cover;object-position:80% 62%;transform-origin:70% 60%;transition:transform 6s ease;transform:scale(' + (on ? '1.0' : '1.06') + ')',
+        curve: 'position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:translateX(' + (on ? '0' : '-14%') + ')', textBox: 'position:relative;max-width:370px;padding:40px 0 0 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;transition:opacity .8s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s;' + (on ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(16px)'), prodImg: 'width:80%;height:80%;object-fit:contain;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform:' + (on ? 'translateY(0) scale(1)' : 'translateY(18px) scale(.94)')
+      });
+    });
+    const dots = raw.map((r, k) => ({
+      label: 'Слайд ' + (k + 1),
+      go: () => go(k),
+      style: 'width:' + (k === cur ? '30px' : '10px') + ';height:10px;border-radius:5px;border:0;padding:0;cursor:pointer;transition:width .3s,background .3s;background:' + (k === cur ? '#F9AE00' : 'rgba(255,255,255,.55)')
+    }));
+    return {
+      slides, dots,
+      prev: () => go(cur - 1), next: () => go(cur + 1),
+      pause: () => this.setState({ paused: true }),
+      resume: () => { this.last = Date.now(); this.setState({ paused: false }); },
+      cats: [
+        { name: 'Витамины', icon: 'M8 4h8l-1 6 3 3v7H6v-7l3-3z M9 14h6' },
+        { name: 'Минералы', icon: 'M12 3l7 6-7 12-7-12z M5 9h14' },
+        { name: 'Для детей', icon: 'M12 7a3 3 0 1 0 0-.1M6 21c0-4 2.7-7 6-7s6 3 6 7' },
+        { name: 'Сердце', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 11h3l1.5-2 2 4 1.5-2h2' },
+        { name: 'Пищеварение', icon: 'M8 3v5a4 4 0 0 0 8 0V3 M12 12v4a4 4 0 0 1-4 4H6' },
+        { name: 'Суставы', icon: 'M8 3a2.5 2.5 0 0 0-2 4l10 10a2.5 2.5 0 1 0 2 4 2.5 2.5 0 1 0-4-2L4 9' }
+      ],
+      brands: [
+        { name: 'AD Medicine', img: 'img/ad-medicine.png' },
+        { name: 'Апифарм', img: 'img/apifarm.png' },
+        { name: 'NutriCare', img: 'img/nutricare.png' },
+        { name: 'Арго-ЭМ', img: 'img/argo-em.png' },
+        { name: 'Алтом-консульт', img: 'img/altom.png' },
+        { name: 'Вектор Про', img: 'img/vektor-pro.png' },
+        { name: 'Быкова Т.Н.', img: 'img/bykova.png' },
+        { name: 'Биолит', img: 'img/biolit.png' },
+        { name: 'Биакс', img: 'img/biaks.png' },
+        { name: 'ВИП', img: 'img/vip.png' },
+        { name: 'Интеллект-К', img: 'img/intellekt-k.png' },
+        { name: 'Дэльфа', img: 'img/delfa.png' },
+        { name: 'Дон', img: 'img/don.png' },
+        { name: 'Юг Агро', img: 'img/yug-agro.png' },
+        { name: 'МПК «Ляпко»', img: 'img/lyapko.png' },
+        { name: 'Марианна', img: 'img/marianna.png' },
+        { name: 'НИИ ЛОП и НТ', img: 'img/nii-lop.png' },
+        { name: 'НПФ Новь', img: 'img/nov.png' },
+        { name: 'ФитоЛайн', img: 'img/fitolayn.png' },
+        { name: 'Сибирь-Цео', img: 'img/sibir-ceo.png' },
+        { name: 'ЭМ-Центр', img: 'img/em-centr.png' },
+        { name: 'Элмет', img: 'img/elmet.png' }
+      ],
+      hits: [
+        { brand: 'НОВЬ', name: 'Литовит-М, порошок', pack: '150 г', price: '1 584 ₽', img: 'img/litovit-m.jpg' },
+        { brand: 'БИОЛИТ', name: 'Популин с дигидрокверцетином', pack: '200 мл', price: '3 516 ₽', img: 'img/populin.jpg' },
+        { brand: 'БИОЛИТ', name: 'Экстракт корня лопуха', pack: '200 мл', price: '2 634 ₽', img: 'img/lopuh.jpg' },
+        { brand: 'НОВЬ', name: 'Напиток «Литовит ЧагаПлюс»', pack: '250 мл', price: '2 580 ₽', img: 'img/chagaplus.jpg' }
+      ]
+    };
+  }
+}
+
+return Component;})());
+DC.start('Main');
+</script>
+</body>
+</html>
