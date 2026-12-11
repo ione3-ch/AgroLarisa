@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Корзина и оформление — Арго Находка (демо)</title>
+<meta name="claude:search" content="Демо-версия интернет-магазина компании «Арго» в Находке: каталог БАДов, косметики и аппликаторов с фото, ценами и описаниями. Можно листать разделы, искать товары и смотреть карточки с вкладками характеристик и применения. Бирюзово-белый фирменный стиль, мобильная версия.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-argo-clean.png">
 <style>
@@ -158,6 +159,16 @@ a{color:#008982;text-decoration:none}a:hover{color:#00645E}
 
 
 body{margin:0}
+@media (min-width: 961px) and (max-width: 1439px) {
+  .h-row { gap: 12px !important; }
+  .h-search { flex: 1 1 150px !important; }
+}
+@media (min-width: 961px) and (max-width: 1239px) {
+  /* поиск уходит отдельной строкой под меню, корзина остаётся справа */
+  .h-row { flex-wrap: wrap !important; }
+  .h-search { order: 9; flex: 1 1 100% !important; }
+  .h-cart { margin-left: auto; }
+}
 
 body{margin:0}
 
@@ -175,20 +186,24 @@ body{margin:0}
 <h1 style="margin:0;font-size:40px">Корзина</h1>
 </div>
 
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="max-width:1280px;margin:0 auto;padding:24px 32px 0"><div style="padding:48px 32px;border-radius:28px;background:#f1f8f8;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#008982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><b style="font-size:24px">Спасибо, {{ doneName }}! Заказ на {{ doneSum }} оформлен</b><span style="color:#5f6f6e;font-size:16px;max-width:520px">Оператор перезвонит на номер {{ donePhone }} в течение 20 минут, чтобы подтвердить заказ.</span><span style="font-size:13.5px;color:#9aabaa">Демо-версия сайта: заказ никуда не отправляется.</span><a href="catalog.html" style="display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:25px;background:#008982;color:#fff;font-weight:700;font-size:16px">Вернуться в каталог</a></div></div></sc-if>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="max-width:1280px;margin:0 auto;padding:24px 32px 0"><div style="padding:48px 32px;border-radius:28px;background:#f1f8f8;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#008982" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><b style="font-size:24px">Корзина пока пуста</b><span style="color:#5f6f6e;font-size:16px;max-width:460px">Добавьте товары из каталога — они сохранятся, даже если закрыть страницу.</span><a href="catalog.html" style="display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:25px;background:#008982;color:#fff;font-weight:700;font-size:16px">Перейти в каталог</a></div></div></sc-if>
+<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
 <div style="max-width:1280px;margin:0 auto;padding:24px 32px 0;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
 <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
 
 <div style="border:1px solid #dde9e8;border-radius:24px;overflow:hidden">
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:18px 22px;border-bottom:1px solid #dde9e8">
-<span style="position:relative;width:96px;height:96px;border-radius:18px;background:#f1f8f8;flex:none"><img src="{{ l.img }}" alt="{{ l.name }}" style="position:absolute;inset:8px;width:80px;height:80px;object-fit:contain"></span>
-<div style="flex:1 1 220px;min-width:0"><a href="product.html" style="color:#1d2b2b;font-weight:700;font-size:17px">{{ l.name }}</a><div style="font-size:14px;color:#5f6f6e;margin-top:4px">{{ l.unit }} за шт.</div></div>
+<span style="position:relative;width:96px;height:96px;border-radius:18px;background:#f1f8f8;flex:none"><img src="{{ l.img }}" alt="{{ l.name }}" onError="{{ hide }}" style="position:absolute;inset:8px;width:80px;height:80px;object-fit:contain"></span>
+<div style="flex:1 1 220px;min-width:0"><a href="{{ l.href }}" style="color:#1d2b2b;font-weight:700;font-size:17px">{{ l.name }}</a><div style="font-size:14px;color:#5f6f6e;margin-top:4px">{{ l.unit }} за шт.</div></div>
 <div style="display:flex;align-items:center;border:1.5px solid #dde9e8;border-radius:22px;height:44px">
 <button onClick="{{ l.dec }}" aria-label="Меньше" style="width:42px;height:42px;border:0;background:none;font-size:20px;cursor:pointer;color:#008982">−</button>
 <b style="min-width:26px;text-align:center">{{ l.qty }}</b>
 <button onClick="{{ l.inc }}" aria-label="Больше" style="width:42px;height:42px;border:0;background:none;font-size:20px;cursor:pointer;color:#008982">+</button>
 </div>
 <b style="min-width:110px;text-align:right;font-size:19px">{{ l.sum }}</b>
+<button onClick="{{ l.del }}" aria-label="{{ l.delLabel }}" style="width:40px;height:40px;border-radius:50%;border:1px solid #dde9e8;background:#fff;color:#5f6f6e;font-size:20px;line-height:1;cursor:pointer;flex:none">×</button>
 </div>
 </sc-for>
 </div>
@@ -196,8 +211,8 @@ body{margin:0}
 <div style="padding:28px;border-radius:24px;background:#f1f8f8;display:flex;flex-direction:column;gap:22px">
 <h2 style="margin:0;font-size:24px">Оформление заказа</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Имя<input placeholder="Как к вам обращаться" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Телефон<input type="tel" placeholder="+7 (___) ___-__-__" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Имя<input value="{{ name }}" onInput="{{ setName }}" autocomplete="name" placeholder="Как к вам обращаться" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Телефон<input type="tel" value="{{ phone }}" onInput="{{ setPhone }}" autocomplete="tel" placeholder="+7 (___) ___-__-__" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
 </div>
 <div>
 <b style="display:block;font-size:15px;margin-bottom:10px">Доставка</b>
@@ -208,7 +223,7 @@ body{margin:0}
 </div>
 </div>
 <sc-if value="{{ needAddr }}" hint-placeholder-val="{{ true }}">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Пункт выдачи Ozon<input placeholder="Город и адрес пункта выдачи" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Пункт выдачи Ozon<input value="{{ addr }}" onInput="{{ setAddr }}" placeholder="Город и адрес пункта выдачи" style="height:48px;border:1.5px solid #dde9e8;border-radius:14px;padding:0 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff"></label>
 </sc-if>
 <div>
 <b style="display:block;font-size:15px;margin-bottom:10px">Оплата</b>
@@ -218,7 +233,8 @@ body{margin:0}
 </sc-for>
 </div>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Комментарий<textarea rows="3" placeholder="Удобное время звонка, номер бонусной карты" style="border:1.5px solid #dde9e8;border-radius:14px;padding:12px 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;resize:vertical"></textarea></label>
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:12px 16px;border-radius:14px;background:#fde8ea;color:#b00012;font-size:15px;font-weight:700">{{ err }}</div></sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Комментарий<textarea rows="3" onInput="{{ setNote }}" placeholder="Удобное время звонка, номер бонусной карты" style="border:1.5px solid #dde9e8;border-radius:14px;padding:12px 14px;font:16px 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;resize:vertical"></textarea></label>
 </div>
 </div>
 
@@ -228,18 +244,20 @@ body{margin:0}
 <div style="display:flex;justify-content:space-between;font-size:15px;color:#cfe9e6"><span>Доставка</span><span>{{ shipText }}</span></div>
 <div style="height:1px;background:rgba(255,255,255,.2)"></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px">Итого</span><b style="font-size:32px">{{ subtotal }}</b></div>
-<div style="font-size:13.5px;color:#cfe9e6">{{ freeNote }}</div>
-<div style="height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden"><div style="{{ bar }}"></div></div>
-<button style="height:54px;border:0;border-radius:27px;background:#F9AE00;color:#1d2b2b;font:700 17px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer;margin-top:6px">Оформить заказ</button>
+<sc-if value="{{ showFree }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:#cfe9e6">{{ freeNote }}</div>
+<div style="height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden"><div style="{{ bar }}"></div></div></sc-if>
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:10px 14px;border-radius:12px;background:#fff;color:#b00012;font-size:14px;font-weight:700">{{ err }}</div></sc-if>
+<button onClick="{{ submit }}" style="height:54px;border:0;border-radius:27px;background:#F9AE00;color:#1d2b2b;font:700 17px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer;margin-top:6px">Оформить заказ</button>
 <span style="font-size:13px;color:#cfe9e6;line-height:1.5">Оператор перезвонит в течение 20 минут, чтобы подтвердить заказ.</span>
 </aside>
 </div>
 
 <div class="c-paybar" style="position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:55;display:none;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-top:1px solid #dde9e8;box-shadow:0 -12px 24px -20px rgba(0,60,56,.4)">
 <div style="display:flex;flex-direction:column;line-height:1.15;white-space:nowrap"><span style="font-size:12px;color:#5f6f6e">Итого, {{ count }} шт.</span><b style="font-size:21px">{{ subtotal }}</b></div>
-<button style="flex:1;height:50px;border:0;border-radius:25px;background:#F9AE00;color:#1d2b2b;font:700 16px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer">Оформить заказ</button>
+<button onClick="{{ submit }}" style="flex:1;height:50px;border:0;border-radius:25px;background:#F9AE00;color:#1d2b2b;font:700 16px 'Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer">Оформить заказ</button>
 </div>
 <div class="m-pad" style="display:none;height:70px" aria-hidden="true"></div>
+</sc-if>
 <div style="height:72px"></div>
 <dc-import name="Footer" hint-size="100%,260px"></dc-import>
 </div>
@@ -268,9 +286,9 @@ body{margin:0}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6f6e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:16px;top:14px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input type="search" placeholder="Литовит, Популин, Ляпко…" style="width:100%;box-sizing:border-box;height:46px;border:0;border-radius:23px;background:#f1f8f8;padding:0 18px 0 44px;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;outline:none">
 </label>
-<a class="h-cart" href="cart.html" aria-label="Корзина, 2 товара" style="position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:#fff;border:1.5px solid #dde9e8;color:#1d2b2b;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="h-sum">5 100 ₽</span>
-<span style="position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#E30613;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">2</span></a>
+<a class="h-cart" href="cart.html" aria-label="{{ cartLabel }}" style="position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:#fff;border:1.5px solid #dde9e8;color:#1d2b2b;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="h-sum">{{ cartSum }}</span>
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#E30613;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">{{ cartCount }}</span></sc-if></a>
 <button class="h-burger" onClick="{{ toggle }}" aria-label="{{ burgerLabel }}" aria-expanded="{{ expanded }}" style="display:none;width:46px;height:46px;border-radius:23px;border:0;background:#008982;color:#fff;cursor:pointer;place-items:center;padding:0">
 <sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></sc-if>
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if>
@@ -289,7 +307,7 @@ body{margin:0}
 <nav class="m-tabbar" aria-label="Быстрые разделы" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #dde9e8;box-shadow:0 -10px 30px -18px rgba(0,60,56,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom))">
 <a href="index.html" style="{{ t.home }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Главная</a>
 <a href="catalog.html" style="{{ t.catalog }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</a>
-<a href="cart.html" style="{{ t.cart }}"><span style="position:relative;display:block;width:22px;height:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span style="position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;border-radius:9px;background:#E30613;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center">2</span></span>Корзина</a>
+<a href="cart.html" style="{{ t.cart }}"><span style="position:relative;display:block;width:22px;height:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#E30613;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center">{{ cartCount }}</span></sc-if></span>Корзина</a>
 <a href="contacts.html" style="{{ t.contacts }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Контакты</a>
 <a href="tel:+74236611444" style="{{ t.call }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
 </nav>
@@ -305,6 +323,16 @@ body{margin:0}
 <span>Сайт участника Арго 120536 · Находка</span>
 <a href="bonus.html" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:#F9AE00;color:#1d2b2b;font-weight:700;text-decoration:none">Получить бонусную карту</a>
 </div>
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Категории товаров</b>
+<a href="catalog-list.html#c=litovity" style="color:#cfe6e3;text-decoration:none">Литовиты</a>
+<a href="catalog-list.html#c=lyapko" style="color:#cfe6e3;text-decoration:none">Аппликаторы Ляпко</a>
+<a href="catalog-list.html#c=vitaminy" style="color:#cfe6e3;text-decoration:none">Витамины</a>
+<a href="catalog-list.html#c=immunitet" style="color:#cfe6e3;text-decoration:none">Иммунитет</a>
+<a href="catalog-list.html#c=zhkt" style="color:#cfe6e3;text-decoration:none">Желудочно-кишечный тракт</a>
+<a href="catalog-list.html#c=serdce-i-sosudy" style="color:#cfe6e3;text-decoration:none">Сердце и сосуды</a>
+<a href="catalog-list.html#c=nervnaya-sistema" style="color:#cfe6e3;text-decoration:none">Нервная система</a>
+<a href="catalog-list.html#c=kosmetika" style="color:#cfe6e3;text-decoration:none">Косметика</a>
+<a href="catalog.html" style="color:#F9AE00;text-decoration:none;font-weight:700">Все категории →</a></div>
 <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Разделы</b>
 <a href="catalog.html" style="color:#cfe6e3;text-decoration:none">Каталог</a>
 <a href="brands.html" style="color:#cfe6e3;text-decoration:none">Производители</a>
@@ -333,7 +361,13 @@ class Component extends DCLogic {
     const open = this.state.open;
     const st = (k) => 'padding:10px 12px;border-radius:12px;text-decoration:none;white-space:nowrap;' + (a === k ? 'color:#fff;background:#008982' : (k === 'bonus' ? 'color:#00645E;background:#e3f2f1' : 'color:#1d2b2b'));
     const mt = (k) => 'display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;' + (a === k ? 'background:#e3f2f1;color:#00645E' : 'color:#1d2b2b');
+    const C = window.ArgoCart, lines = C ? C.lines() : [];
+    const cnt = lines.reduce((a, l) => a + l.qty, 0), sum = lines.reduce((a, l) => a + l.qty * l.p.p, 0);
+    const W = window.argoWord || ((n, a) => a);
     return {
+      hasCart: cnt > 0, cartCount: cnt > 99 ? '99+' : cnt,
+      cartSum: cnt ? String(sum).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽' : 'Корзина',
+      cartLabel: cnt ? 'Корзина: ' + cnt + ' ' + W(cnt, 'товар', 'товара', 'товаров') : 'Корзина пуста',
       s: { contacts: st('contacts'), delivery: st('delivery'), brands: st('brands'), bonus: st('bonus') },
       m: { contacts: mt('contacts'), delivery: mt('delivery'), brands: mt('brands'), bonus: mt('bonus') },
       t: (() => { const tb = (k) => 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border-radius:14px;font-size:11px;font-weight:700;text-decoration:none;' + (a === k ? 'color:#008982;background:#e3f2f1' : (k === 'call' ? 'color:#fff;background:#008982' : 'color:#5f6f6e')); return { home: tb('home'), catalog: tb('catalog'), cart: tb('cart'), contacts: tb('contacts'), call: tb('call') }; })(),
@@ -352,36 +386,44 @@ class Component extends DCLogic {
 return Component;})());
 DC.register('Cart', (function(){
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { q: { a: 1, b: 1 }, ship: 'pickup', pay: 'cash' }; }
+  constructor(p) { super(p); this.state = { ship: 'pickup', pay: 'cash', name: '', phone: '', addr: '', note: '', err: '', done: null }; }
   renderVals() {
-    const { q, ship, pay } = this.state;
-    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
-    const items = [
-      { id: 'a', name: 'Литовит М, порошок 150 г', price: 1584, img: 'img/litovit-m.jpg' },
-      { id: 'b', name: 'Популин', price: 3516, img: 'img/populin.jpg' }
-    ];
+    const { ship, pay, name, phone, addr, err, done } = this.state;
+    const C = window.ArgoCart;
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
     let total = 0, count = 0;
-    const lines = items.map((it) => {
-      const n = q[it.id]; total += n * it.price; count += n;
-      return { name: it.name, img: it.img, qty: n, unit: fmt(it.price), sum: fmt(n * it.price),
-        inc: () => this.setState({ q: { ...q, [it.id]: n + 1 } }),
-        dec: () => this.setState({ q: { ...q, [it.id]: Math.max(1, n - 1) } }) };
+    const lines = (C ? C.lines() : []).map(({ p, qty }) => {
+      total += qty * p.p; count += qty;
+      return { name: p.n, img: p.c || 'img/logo-argo-clean.png', href: 'product.html#id=' + p.id, qty, unit: fmt(p.p), sum: fmt(qty * p.p),
+        inc: () => C.set(p.id, qty + 1), dec: () => (qty > 1 ? C.set(p.id, qty - 1) : C.remove(p.id)),
+        del: () => C.remove(p.id), delLabel: 'Удалить «' + p.n + '» из корзины' };
     });
     const opt = (on) => 'text-align:left;padding:14px 16px;border-radius:16px;cursor:pointer;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;' + (on ? 'border:2px solid #008982;background:#fff;color:#00645E' : 'border:2px solid transparent;background:#fff;color:#1d2b2b');
-    const shipList = [
-      ['pickup', 'Самовывоз', 'Пограничная, 6, офис 315'],
-      ['ozon', 'Пункт выдачи Ozon', 'в удобном для вас ПВЗ']
-    ];
-    const ships = shipList.map(([id, title, note]) => ({ title, note, style: opt(ship === id), pick: () => this.setState({ ship: id }) }));
+    const ships = [['pickup', 'Самовывоз', 'Пограничная, 6, офис 315'], ['ozon', 'Пункт выдачи Ozon', 'в удобном для вас ПВЗ']]
+      .map(([id, title, note]) => ({ title, note, style: opt(ship === id), pick: () => this.setState({ ship: id, err: '' }) }));
     const pays = [['cash', 'Наличными при получении'], ['card', 'Безналичный расчёт']].map(([id, title]) => ({ title,
       style: 'height:46px;padding:0 18px;border-radius:23px;cursor:pointer;font:700 14.5px Helvetica Neue,Helvetica,Arial,sans-serif;' + (pay === id ? 'border:2px solid #008982;background:#008982;color:#fff' : 'border:2px solid #dde9e8;background:#fff;color:#1d2b2b'),
       pick: () => this.setState({ pay: id }) }));
     const left = 8000 - total;
-    const shipText = ship === 'pickup' ? 'бесплатно' : (left <= 0 ? 'бесплатно' : 'рассчитает оператор');
+    const submit = () => {
+      const digits = phone.replace(/\D/g, '');
+      const e = !name.trim() ? 'Укажите, как к вам обращаться' : (digits.length < 10 || digits.length > 12 ? 'Проверьте номер телефона — нужно 10–11 цифр' : (ship === 'ozon' && addr.trim().length < 5 ? 'Укажите адрес пункта выдачи Ozon' : ''));
+      if (e) { this.setState({ err: e }); return; }
+      this.setState({ done: { name: name.trim(), phone: phone.trim(), sum: fmt(total) }, err: '' });
+      C.clear();
+      window.scrollTo(0, 0);
+    };
     return {
-      lines, ships, pays, count, subtotal: fmt(total), shipText,
-      needAddr: ship !== 'pickup',
-      freeNote: left > 0 ? 'До бесплатной доставки осталось ' + fmt(left) : 'Доставка бесплатная — сумма заказа больше 8 000 ₽',
+      lines, ships, pays, count, subtotal: fmt(total),
+      shipText: ship === 'pickup' || left <= 0 ? 'бесплатно' : 'рассчитает оператор',
+      needAddr: ship !== 'pickup', name, phone, addr, err,
+      setName: (e) => this.setState({ name: e.target.value, err: '' }), setPhone: (e) => this.setState({ phone: e.target.value, err: '' }),
+      setAddr: (e) => this.setState({ addr: e.target.value, err: '' }), setNote: (e) => { this.state.note = e.target.value; },
+      submit, hide: (e) => { e.target.style.visibility = 'hidden'; },
+      done: !!done, doneName: done ? done.name : '', donePhone: done ? done.phone : '', doneSum: done ? done.sum : '',
+      empty: !done && lines.length === 0, hasItems: !done && lines.length > 0,
+      showFree: ship !== 'pickup',
+      freeNote: (left > 0 ? 'До бесплатной доставки осталось ' + fmt(left) : 'Доставка бесплатная — сумма заказа больше 8 000 ₽'),
       bar: 'height:100%;border-radius:4px;background:#F9AE00;width:' + Math.min(100, Math.round(total / 80)) + '%'
     };
   }

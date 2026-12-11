@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Каталог товаров — Арго Находка (демо)</title>
+<meta name="claude:search" content="Демо-версия интернет-магазина компании «Арго» в Находке: каталог БАДов, косметики и аппликаторов с фото, ценами и описаниями. Можно листать разделы, искать товары и смотреть карточки с вкладками характеристик и применения. Бирюзово-белый фирменный стиль, мобильная версия.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-argo-clean.png">
 <style>
@@ -160,6 +161,16 @@ a{color:#008982;text-decoration:none}a:hover{color:#00645E}
 
 
 body{margin:0}
+@media (min-width: 961px) and (max-width: 1439px) {
+  .h-row { gap: 12px !important; }
+  .h-search { flex: 1 1 150px !important; }
+}
+@media (min-width: 961px) and (max-width: 1239px) {
+  /* поиск уходит отдельной строкой под меню, корзина остаётся справа */
+  .h-row { flex-wrap: wrap !important; }
+  .h-search { order: 9; flex: 1 1 100% !important; }
+  .h-cart { margin-left: auto; }
+}
 
 body{margin:0}
 
@@ -190,10 +201,10 @@ body{margin:0}
 
 <aside class="cat-aside" style="flex:1 1 260px;max-width:300px;display:flex;flex-direction:column;gap:16px">
 <div style="padding:16px;border-radius:22px;background:#f1f8f8">
-<b style="display:block;font-size:13px;letter-spacing:.08em;color:#5f6f6e;padding:4px 8px 10px">РАЗДЕЛЫ</b>
+<b style="display:block;font-size:13px;letter-spacing:.08em;color:#5f6f6e;padding:4px 8px 10px">КАТЕГОРИИ</b>
 <div class="cat cat-list" style="display:flex;flex-direction:column;gap:2px;max-height:520px;overflow:auto">
 <sc-for list="{{ secs }}" as="c" hint-placeholder-count="12">
-<a href="{{ c.href }}" style="{{ c.style }}"><span>{{ c.name }}</span><span style="opacity:.6;font-weight:600">{{ c.count }}</span></a>
+<a href="{{ c.href }}" aria-current="{{ c.cur }}" style="{{ c.style }}"><span>{{ c.name }}</span><span style="opacity:.6;font-weight:600">{{ c.count }}</span></a>
 </sc-for>
 </div>
 </div>
@@ -214,14 +225,14 @@ body{margin:0}
 <div style="flex:999 1 560px;min-width:0">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
 <label style="flex:1 1 240px;position:relative;max-width:420px"><span style="position:absolute;left:-9999px">Поиск в разделе</span>
-<input type="search" value="{{ q }}" onInput="{{ setQ }}" placeholder="Название или артикул" style="width:100%;box-sizing:border-box;height:44px;border:1.5px solid #dde9e8;border-radius:22px;padding:0 18px;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif"></label>
+<input type="search" value="{{ q }}" onInput="{{ setQ }}" placeholder="{{ qPlaceholder }}" style="width:100%;box-sizing:border-box;height:44px;border:1.5px solid #dde9e8;border-radius:22px;padding:0 18px;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif"></label>
 <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#5f6f6e">Сортировка
 <select onChange="{{ setSort }}" style="height:44px;border:1.5px solid #dde9e8;border-radius:22px;padding:0 14px;font:700 14px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;background:#fff">
-<option value="name">По названию</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option>
+<sc-for list="{{ sortOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for>
 </select></label>
 </div>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-<div style="padding:40px;border-radius:22px;background:#f1f8f8;text-align:center;color:#5f6f6e">Ничего не найдено. Попробуйте другое слово или <a href="catalog.html">весь каталог</a>.</div>
+<div style="padding:40px;border-radius:22px;background:#f1f8f8;text-align:center;color:#5f6f6e">{{ emptyText }} <a href="catalog.html">Все категории</a> · <button onClick="{{ reset }}" style="border:0;background:none;padding:0;color:#008982;font:inherit;font-weight:700;cursor:pointer">сбросить фильтры</button></div>
 </sc-if>
 <div class="pgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
 <sc-for list="{{ items }}" as="p" hint-placeholder-count="12">
@@ -229,7 +240,7 @@ body{margin:0}
 <a href="{{ p.href }}" aria-label="{{ p.n }}" style="position:absolute;inset:0;z-index:1"></a>
 <span style="position:relative;display:block;aspect-ratio:1/1;background:#fff">
 <span style="position:absolute;inset:14px;border-radius:16px;background:#f1f8f8;display:grid;place-items:center;color:#9aabaa;font-size:13px">Арго</span>
-<img src="{{ p.c }}" alt="{{ p.n }}" loading="lazy" onError="{{ p.hide }}" style="position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;background:#fff">
+<sc-if value="{{ p.c }}" hint-placeholder-val="{{ true }}"><img src="{{ p.c }}" alt="{{ p.n }}" loading="lazy" onError="{{ p.hide }}" style="position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;background:#fff"></sc-if>
 </span>
 <div style="padding:4px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1">
 <span style="font-size:11.5px;font-weight:700;letter-spacing:.05em;color:#5f6f6e;text-transform:uppercase">{{ p.b }}</span>
@@ -279,9 +290,9 @@ body{margin:0}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6f6e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:16px;top:14px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input type="search" placeholder="Литовит, Популин, Ляпко…" style="width:100%;box-sizing:border-box;height:46px;border:0;border-radius:23px;background:#f1f8f8;padding:0 18px 0 44px;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d2b2b;outline:none">
 </label>
-<a class="h-cart" href="cart.html" aria-label="Корзина, 2 товара" style="position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:#fff;border:1.5px solid #dde9e8;color:#1d2b2b;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="h-sum">5 100 ₽</span>
-<span style="position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#E30613;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">2</span></a>
+<a class="h-cart" href="cart.html" aria-label="{{ cartLabel }}" style="position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:#fff;border:1.5px solid #dde9e8;color:#1d2b2b;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="h-sum">{{ cartSum }}</span>
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#E30613;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">{{ cartCount }}</span></sc-if></a>
 <button class="h-burger" onClick="{{ toggle }}" aria-label="{{ burgerLabel }}" aria-expanded="{{ expanded }}" style="display:none;width:46px;height:46px;border-radius:23px;border:0;background:#008982;color:#fff;cursor:pointer;place-items:center;padding:0">
 <sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></sc-if>
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if>
@@ -300,7 +311,7 @@ body{margin:0}
 <nav class="m-tabbar" aria-label="Быстрые разделы" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #dde9e8;box-shadow:0 -10px 30px -18px rgba(0,60,56,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom))">
 <a href="index.html" style="{{ t.home }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Главная</a>
 <a href="catalog.html" style="{{ t.catalog }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</a>
-<a href="cart.html" style="{{ t.cart }}"><span style="position:relative;display:block;width:22px;height:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span style="position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;border-radius:9px;background:#E30613;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center">2</span></span>Корзина</a>
+<a href="cart.html" style="{{ t.cart }}"><span style="position:relative;display:block;width:22px;height:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#E30613;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center">{{ cartCount }}</span></sc-if></span>Корзина</a>
 <a href="contacts.html" style="{{ t.contacts }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Контакты</a>
 <a href="tel:+74236611444" style="{{ t.call }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
 </nav>
@@ -316,6 +327,16 @@ body{margin:0}
 <span>Сайт участника Арго 120536 · Находка</span>
 <a href="bonus.html" style="display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:#F9AE00;color:#1d2b2b;font-weight:700;text-decoration:none">Получить бонусную карту</a>
 </div>
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Категории товаров</b>
+<a href="catalog-list.html#c=litovity" style="color:#cfe6e3;text-decoration:none">Литовиты</a>
+<a href="catalog-list.html#c=lyapko" style="color:#cfe6e3;text-decoration:none">Аппликаторы Ляпко</a>
+<a href="catalog-list.html#c=vitaminy" style="color:#cfe6e3;text-decoration:none">Витамины</a>
+<a href="catalog-list.html#c=immunitet" style="color:#cfe6e3;text-decoration:none">Иммунитет</a>
+<a href="catalog-list.html#c=zhkt" style="color:#cfe6e3;text-decoration:none">Желудочно-кишечный тракт</a>
+<a href="catalog-list.html#c=serdce-i-sosudy" style="color:#cfe6e3;text-decoration:none">Сердце и сосуды</a>
+<a href="catalog-list.html#c=nervnaya-sistema" style="color:#cfe6e3;text-decoration:none">Нервная система</a>
+<a href="catalog-list.html#c=kosmetika" style="color:#cfe6e3;text-decoration:none">Косметика</a>
+<a href="catalog.html" style="color:#F9AE00;text-decoration:none;font-weight:700">Все категории →</a></div>
 <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><b style="color:#fff;margin-bottom:4px">Разделы</b>
 <a href="catalog.html" style="color:#cfe6e3;text-decoration:none">Каталог</a>
 <a href="brands.html" style="color:#cfe6e3;text-decoration:none">Производители</a>
@@ -344,7 +365,13 @@ class Component extends DCLogic {
     const open = this.state.open;
     const st = (k) => 'padding:10px 12px;border-radius:12px;text-decoration:none;white-space:nowrap;' + (a === k ? 'color:#fff;background:#008982' : (k === 'bonus' ? 'color:#00645E;background:#e3f2f1' : 'color:#1d2b2b'));
     const mt = (k) => 'display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;' + (a === k ? 'background:#e3f2f1;color:#00645E' : 'color:#1d2b2b');
+    const C = window.ArgoCart, lines = C ? C.lines() : [];
+    const cnt = lines.reduce((a, l) => a + l.qty, 0), sum = lines.reduce((a, l) => a + l.qty * l.p.p, 0);
+    const W = window.argoWord || ((n, a) => a);
     return {
+      hasCart: cnt > 0, cartCount: cnt > 99 ? '99+' : cnt,
+      cartSum: cnt ? String(sum).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽' : 'Корзина',
+      cartLabel: cnt ? 'Корзина: ' + cnt + ' ' + W(cnt, 'товар', 'товара', 'товаров') : 'Корзина пуста',
       s: { contacts: st('contacts'), delivery: st('delivery'), brands: st('brands'), bonus: st('bonus') },
       m: { contacts: mt('contacts'), delivery: mt('delivery'), brands: mt('brands'), bonus: mt('bonus') },
       t: (() => { const tb = (k) => 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border-radius:14px;font-size:11px;font-weight:700;text-decoration:none;' + (a === k ? 'color:#008982;background:#e3f2f1' : (k === 'call' ? 'color:#fff;background:#008982' : 'color:#5f6f6e')); return { home: tb('home'), catalog: tb('catalog'), cart: tb('cart'), contacts: tb('contacts'), call: tb('call') }; })(),
@@ -365,41 +392,68 @@ DC.register('Catalog', (function(){
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    const u = new URLSearchParams(location.search);
-    this.state = { sec: u.get('s') || '', brand: u.get('b') || '', q: u.get('q') || '', sort: 'name', limit: 24, cart: {} };
+    const u = new URLSearchParams(location.search || location.hash.slice(1));
+    const CATS = window.ARGO_CATS || [];
+    let cat = u.get('c') || u.get('s') || '';
+    if (cat && !CATS.some((c) => c.slug === cat)) cat = '';
+    this.state = { cat, brand: u.get('b') || '', q: u.get('q') || '', sort: u.get('sort') || 'name', limit: 24 };
+  }
+  sync(patch) {
+    const st = Object.assign({}, this.state, patch);
+    const h = new URLSearchParams();
+    if (st.cat) h.set('c', st.cat); if (st.brand) h.set('b', st.brand); if (st.q.trim()) h.set('q', st.q.trim()); if (st.sort !== 'name') h.set('sort', st.sort);
+    try { history.replaceState(null, '', location.pathname + location.search + (h.toString() ? '#' + h.toString() : '')); } catch (e) {}
+    this.setState(patch);
   }
   renderVals() {
-    const ALL = window.ARGO_PRODUCTS || [];
-    const { sec, brand, q, sort, limit, cart } = this.state;
+    const ALL = window.ARGO_PRODUCTS || [], CATS = window.ARGO_CATS || [];
+    const C = window.ArgoCart, W = window.argoWord;
+    const { cat, brand, q, sort, limit } = this.state;
     const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-    const secMap = {}; ALL.forEach((p) => { secMap[p.ss] = secMap[p.ss] || { name: p.s, count: 0 }; secMap[p.ss].count++; });
-    const brands = {}; ALL.forEach((p) => { if (p.b) brands[p.b] = (brands[p.b] || 0) + 1; });
-    const qq = q.trim().toLowerCase();
-    let list = ALL.filter((p) => (!sec || p.ss === sec) && (!brand || p.b === brand) && (!qq || p.n.toLowerCase().includes(qq) || p.a === qq || (p.b || '').toLowerCase().includes(qq)));
-    if (sort === 'cheap') list = list.slice().sort((a, b) => a.p - b.p);
-    else if (sort === 'exp') list = list.slice().sort((a, b) => b.p - a.p);
-    else list = list.slice().sort((a, b) => a.n.localeCompare(b.n, 'ru'));
-    const title = sec ? (secMap[sec] || {}).name || 'Каталог' : (brand || (qq ? 'Поиск: «' + q + '»' : 'Все товары'));
-    const subtitle = brand && sec ? 'Производитель: ' + brand : (brand ? 'Продукция производителя ' + brand : 'Продукция компании «Арго» с розничными ценами argo.company');
-    const secs = [{ name: 'Все товары', count: ALL.length, href: 'catalog-list.html', on: !sec }].concat(
-      Object.keys(secMap).sort((a, b) => secMap[b].count - secMap[a].count).map((k) => ({ name: secMap[k].name, count: secMap[k].count, href: 'catalog-list.html?s=' + k, on: sec === k })))
-      .map((c) => Object.assign(c, { style: 'display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;font-size:14.5px;font-weight:600;' + (c.on ? 'background:#008982;color:#fff' : 'color:#1d2b2b') }));
-    const brandOpts = [{ value: '', label: 'Все производители', sel: brand ? null : 'selected' }].concat(Object.keys(brands).sort((a, b) => a.localeCompare(b, 'ru')).map((b) => ({ value: b, label: b + ' (' + brands[b] + ')', sel: b === brand ? 'selected' : null })));
-    const items = list.slice(0, limit).map((p) => ({
-      n: p.n, a: p.a, b: p.b, c: p.c, price: fmt(p.p), href: 'product.html?id=' + p.id,
-      hide: (e) => { e.target.style.display = 'none'; },
-      btnText: cart[p.id] ? '✓ В корзине' : 'В корзину',
-      btnStyle: 'position:relative;z-index:2;height:42px;padding:0 14px;border:0;border-radius:21px;font:700 13.5px Helvetica Neue,Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap;' + (cart[p.id] ? 'background:#e3f2f1;color:#00645E' : 'background:#008982;color:#fff'),
-      toggle: () => this.setState({ cart: Object.assign({}, cart, { [p.id]: !cart[p.id] }) })
-    }));
+    const inCat = (p, c) => (p.k || [p.ss]).includes(c);
+    const cnt = {}; ALL.forEach((p) => (p.k || [p.ss]).forEach((k) => { cnt[k] = (cnt[k] || 0) + 1; }));
+    const catName = (CATS.find((c) => c.slug === cat) || {}).name || '';
+    const base = ALL.filter((p) => !cat || inCat(p, cat));
+    const brands = {}; base.forEach((p) => { if (p.b) brands[p.b] = (brands[p.b] || 0) + 1; });
+    const qq = q.trim().toLowerCase().replace(/ё/g, 'е');
+    const norm = (t) => (t || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"]/g, '');
+    const words = qq.replace(/[«»"]/g, '').split(/\s+/).filter(Boolean);
+    let list = base.filter((p) => (!brand || p.b === brand) && (!words.length || p.a === qq || words.every((w) => norm(p.n + ' ' + p.b).includes(w))));
+    const by = { cheap: (a, b) => a.p - b.p, exp: (a, b) => b.p - a.p, name: (a, b) => a.n.localeCompare(b.n, 'ru') };
+    // товары с фото показываем первыми
+    list = list.slice().sort((a, b) => (!a.c - !b.c) || (by[sort] || by.name)(a, b));
+    const title = catName || (brand ? brand : (qq ? 'Поиск: «' + q.trim() + '»' : 'Все товары'));
+    const subtitle = catName && brand ? 'Производитель: ' + brand : (brand ? 'Продукция производителя ' + brand : (catName ? 'Категория каталога «Арго» · розничные цены' : 'Весь каталог компании «Арго» с розничными ценами'));
+    const st = (on) => 'display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;font-size:14.5px;font-weight:600;' + (on ? 'background:#008982;color:#fff' : 'color:#1d2b2b');
+    const link = (c) => 'catalog-list.html' + (c ? '#c=' + c : '') + (brand ? (c ? '&' : '#') + 'b=' + encodeURIComponent(brand) : '');
+    const secs = [{ name: 'Все товары', count: ALL.length, href: 'catalog-list.html', on: !cat }]
+      .concat(CATS.filter((c) => cnt[c.slug]).map((c) => ({ name: c.name, count: cnt[c.slug], href: link(c.slug), on: cat === c.slug })))
+      .map((c) => Object.assign(c, { style: st(c.on), cur: c.on ? 'page' : null }));
+    const brandOpts = [{ value: '', label: 'Все производители', sel: brand ? null : 'selected' }]
+      .concat(Object.keys(brands).concat(brand && !brands[brand] ? [brand] : []).sort((a, b) => a.localeCompare(b, 'ru')).map((b) => ({ value: b, label: b + ' (' + (brands[b] || 0) + ')', sel: b === brand ? 'selected' : null })));
+    const sortOpts = [['name', 'По названию'], ['cheap', 'Сначала дешевле'], ['exp', 'Сначала дороже']].map(([value, label]) => ({ value, label, sel: value === sort ? 'selected' : null }));
+    const items = list.slice(0, limit).map((p) => {
+      const inCart = C && C.has(p.id);
+      return {
+        n: p.n, a: p.a, b: p.b, c: p.c || null, price: fmt(p.p), href: 'product.html#id=' + p.id,
+        hide: (e) => { e.target.style.display = 'none'; },
+        btnText: inCart ? '✓ В корзине' : 'В корзину',
+        btnStyle: 'position:relative;z-index:2;height:42px;padding:0 14px;border:0;border-radius:21px;font:700 13.5px Helvetica Neue,Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap;' + (inCart ? 'background:#e3f2f1;color:#00645E' : 'background:#008982;color:#fff'),
+        toggle: () => { if (!C) return; if (inCart) location.href = 'cart.html'; else C.add(p.id, 1); }
+      };
+    });
+    const n = list.length;
     return {
-      title, subtitle, q, secs, brandOpts, items,
-      countText: list.length + ' ' + (list.length % 10 === 1 && list.length % 100 !== 11 ? 'товар' : (list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 10 || list.length % 100 >= 20) ? 'товара' : 'товаров')),
-      empty: list.length === 0, hasMore: list.length > limit, moreText: 'Показать ещё (' + (list.length - limit) + ')',
+      title, subtitle, q, secs, brandOpts, sortOpts, items,
+      qPlaceholder: catName ? 'Поиск в категории' : 'Название или артикул',
+      countText: n + ' ' + (W ? W(n, 'товар', 'товара', 'товаров') : 'товаров'),
+      empty: n === 0, emptyText: qq ? 'По запросу «' + q.trim() + '» ничего не нашлось.' : 'В этой подборке пока нет товаров.',
+      reset: () => this.sync({ brand: '', q: '', limit: 24 }),
+      hasMore: n > limit, moreText: 'Показать ещё (' + (n - limit) + ')',
       more: () => this.setState({ limit: limit + 24 }),
-      setQ: (e) => this.setState({ q: e.target.value, limit: 24 }),
-      setSort: (e) => this.setState({ sort: e.target.value }),
-      setBrand: (e) => this.setState({ brand: e.target.value, limit: 24 })
+      setQ: (e) => this.sync({ q: e.target.value, limit: 24 }),
+      setSort: (e) => this.sync({ sort: e.target.value }),
+      setBrand: (e) => this.sync({ brand: e.target.value, limit: 24 })
     };
   }
 }

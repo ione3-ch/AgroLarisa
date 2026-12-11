@@ -12,7 +12,7 @@
     schedule();
   };
   window.DCLogic = DCLogic;
-  window.DC = { register: function (name, cls) { registry[name] = cls; }, start: start };
+  window.DC = { register: function (name, cls) { registry[name] = cls; }, start: start, refresh: function () { schedule(); } };
 
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var FULL = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
